@@ -3,45 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0e0e10">
+  <meta name="theme-color" content="#101012">
   <title>ע — מעבדת טיפוגרפיה</title>
   <link rel="stylesheet" href="./style.css">
+  <script defer src="./textures.js"></script>
+  <script defer src="./scene.js"></script>
   <script defer src="./app.js"></script>
 </head>
 <body>
   <main class="studio">
     <aside class="controls" aria-labelledby="studio-title">
-      <header>
+      <header class="brand">
         <div class="identity" aria-hidden="true">ע<span>.</span></div>
         <h1 id="studio-title">מעבדת טיפוגרפיה</h1>
       </header>
-      <section class="settings" aria-label="שינוי האות">
-        <div class="control">
-          <div class="control-head">
-            <label for="ayin-width">רוחב האות</label>
-            <output id="ayin-width-value" dir="ltr" for="ayin-width">100%</output>
+      <div class="control-scroll">
+        <section aria-labelledby="shape-title">
+          <h2 id="shape-title">צורת האות</h2>
+          <div class="control">
+            <div class="control-head"><label for="ayin-width">רוחב</label><output id="ayin-width-value" dir="ltr" for="ayin-width">100%</output></div>
+            <input type="range" id="ayin-width" min="60" max="160" step="1" value="100" dir="ltr">
           </div>
-          <input type="range" id="ayin-width" min="60" max="160" step="1" value="100" dir="ltr">
-          <div class="ticks" dir="ltr"><span>60%</span><span>160%</span></div>
-        </div>
-        <div class="control">
-          <div class="control-head">
-            <label for="ayin-italic">הטיה</label>
-            <output id="ayin-italic-value" dir="ltr" for="ayin-italic">0°</output>
+          <div class="control">
+            <div class="control-head"><label for="ayin-italic">הטיה</label><output id="ayin-italic-value" dir="ltr" for="ayin-italic">0°</output></div>
+            <input type="range" id="ayin-italic" min="-25" max="25" step="1" value="0" dir="ltr">
           </div>
-          <input type="range" id="ayin-italic" min="-25" max="25" step="1" value="0" dir="ltr">
-          <div class="ticks" dir="ltr"><span>שמאלה</span><span>ימינה</span></div>
-        </div>
-        <button id="reset" type="button" class="secondary">איפוס</button>
-      </section>
+        </section>
+        <section aria-labelledby="rotation-title">
+          <h2 id="rotation-title">תלת־ממד <span class="section-note" dir="ltr">3D</span></h2>
+          <div class="control">
+            <div class="control-head"><label for="rot-x">סיבוב X <small>קדימה / אחורה</small></label><output id="rot-x-value" dir="ltr" for="rot-x">0°</output></div>
+            <input type="range" id="rot-x" min="-180" max="180" value="0" step="1" dir="ltr">
+          </div>
+          <div class="control">
+            <div class="control-head"><label for="rot-y">סיבוב Y <small>ימינה / שמאלה</small></label><output id="rot-y-value" dir="ltr" for="rot-y">0°</output></div>
+            <input type="range" id="rot-y" min="-180" max="180" value="0" step="1" dir="ltr">
+          </div>
+          <div class="control">
+            <div class="control-head"><label for="rot-z">סיבוב Z <small>במישור</small></label><output id="rot-z-value" dir="ltr" for="rot-z">0°</output></div>
+            <input type="range" id="rot-z" min="-180" max="180" value="0" step="1" dir="ltr">
+          </div>
+          <div class="control">
+            <div class="control-head"><label for="depth">עומק</label><output id="depth-value" dir="ltr" for="depth">28 px</output></div>
+            <input type="range" id="depth" min="0" max="100" value="28" step="1" dir="ltr">
+          </div>
+        </section>
+        <section aria-labelledby="texture-title">
+          <h2 id="texture-title">טקסטורה</h2>
+          <div class="texture-grid" role="group" aria-label="בחירת טקסטורה">
+            <button class="texture-choice" data-mode="optical" aria-pressed="true" type="button"><span class="swatch optical"></span><span>פסים אופטיים</span></button>
+            <button class="texture-choice" data-mode="rays" aria-pressed="false" type="button"><span class="swatch rays"></span><span>קרניים</span></button>
+            <button class="texture-choice" data-mode="prism" aria-pressed="false" type="button"><span class="swatch prism"></span><span>פריזמה</span></button>
+            <button class="texture-choice" data-mode="mosaic" aria-pressed="false" type="button"><span class="swatch mosaic"></span><span>פסיפס רדיאלי</span></button>
+            <button class="texture-choice" data-mode="fluid" aria-pressed="false" type="button"><span class="swatch fluid"></span><span>גלי צבע</span></button>
+            <button class="texture-choice" data-mode="dots" aria-pressed="false" type="button"><span class="swatch dots"></span><span>גל נקודות</span></button>
+          </div>
+          <div class="control">
+            <div class="control-head"><label for="density">צפיפות</label><output id="density-value" dir="ltr" for="density">100%</output></div>
+            <input type="range" id="density" min="50" max="175" value="100" step="1" dir="ltr">
+          </div>
+          <div class="control">
+            <div class="control-head"><label for="phase">תזוזת הדוגמה</label><output id="phase-value" dir="ltr" for="phase">0°</output></div>
+            <input type="range" id="phase" min="-180" max="180" value="0" step="1" dir="ltr">
+          </div>
+        </section>
+      </div>
       <footer>
-        <div class="size"><span>מידות העיצוב</span><strong dir="ltr">1080 × 1350 px</strong></div>
-        <button id="export" class="primary" type="button">שמירה כ־PNG <span aria-hidden="true">↓</span></button>
+        <div class="size"><span>משטח עבודה</span><strong dir="ltr">1080 × 1350 px</strong></div>
+        <div class="actions"><button id="reset" class="secondary" type="button">איפוס</button><button id="export" type="button" class="primary">שמירה כ־PNG <span aria-hidden="true">↓</span></button></div>
         <p id="export-status" class="status" role="status"></p>
       </footer>
     </aside>
     <section class="workspace" aria-label="תצוגה מקדימה">
-      <canvas id="ayin-art" width="1080" height="1350" role="img" aria-label="האות ע׳ עם דוגמה אופטית המשתנה לפי הסליידרים"></canvas>
+      <canvas id="ayin-art" width="1080" height="1350" aria-label="האות ע׳ עם טקסטורה משתנה וסיבוב תלת־ממדי"></canvas>
     </section>
   </main>
 </body>
