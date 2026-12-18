@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0e10">
+  <title>ע — מעבדת טיפוגרפיה</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main class="studio">
+    <aside class="controls" aria-labelledby="studio-title">
+      <header>
+        <div class="identity" aria-hidden="true">ע<span>.</span></div>
+        <h1 id="studio-title">מעבדת טיפוגרפיה</h1>
+      </header>
+      <section class="settings" aria-label="שינוי האות">
+        <div class="control">
+          <div class="control-head">
+            <label for="ayin-width">רוחב האות</label>
+            <output id="ayin-width-value" dir="ltr" for="ayin-width">100%</output>
+          </div>
+          <input type="range" id="ayin-width" min="60" max="160" step="1" value="100" dir="ltr">
+          <div class="ticks" dir="ltr"><span>60%</span><span>160%</span></div>
+        </div>
+        <div class="control">
+          <div class="control-head">
+            <label for="ayin-italic">הטיה</label>
+            <output id="ayin-italic-value" dir="ltr" for="ayin-italic">0°</output>
+          </div>
+          <input type="range" id="ayin-italic" min="-25" max="25" step="1" value="0" dir="ltr">
+          <div class="ticks" dir="ltr"><span>שמאלה</span><span>ימינה</span></div>
+        </div>
+        <button id="reset" type="button" class="secondary">איפוס</button>
+      </section>
+      <footer>
+        <div class="size"><span>מידות העיצוב</span><strong dir="ltr">1080 × 1350 px</strong></div>
+        <button id="export" class="primary" type="button">שמירה כ־PNG <span aria-hidden="true">↓</span></button>
+        <p id="export-status" class="status" role="status"></p>
+      </footer>
+    </aside>
+    <section class="workspace" aria-label="תצוגה מקדימה">
+      <canvas id="ayin-art" width="1080" height="1350" role="img" aria-label="האות ע׳ עם דוגמה אופטית המשתנה לפי הסליידרים"></canvas>
+    </section>
+  </main>
+</body>
+</html>
